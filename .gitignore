@@ -1,2 +1,13 @@
 sim_unmatched.txt
 log_failed.txt
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.venv
+env/
+venv/
+ENV/
+.uv
+uv.lock

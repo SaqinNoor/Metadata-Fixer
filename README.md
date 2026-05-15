@@ -11,13 +11,14 @@ When downloading assets from Google Photos via Google Takeout, metadata such as 
 
 1. **Python 3.7+**
 2. **ExifTool:** Ensure [ExifTool](https://exiftool.org/) is installed and added to your system's `PATH`.
+3. **uv:** Install the `uv` package manager.
 
 ## Usage
 
 Run the script from your terminal, passing the path to the Takeout folder as an argument.
 
 ```bash
-python embed_metadata.py "PATH_TO_TAKEOUT_FOLDER"
+uv run embed_metadata.py "PATH_TO_TAKEOUT_FOLDER"
 ```
 
 ### Options
@@ -35,12 +36,12 @@ python embed_metadata.py "PATH_TO_TAKEOUT_FOLDER"
 
 Test the process on your extracted Takeout export without mutating files:
 ```bash
-python embed_metadata.py "/Users/Saqin/Downloads/Takeout" --dry-run
+uv run embed_metadata.py "/Users/Saqin/Downloads/Takeout" --dry-run
 ```
 
 Apply the metadata officially:
 ```bash
-python embed_metadata.py "D:\Takeout"
+uv run embed_metadata.py "D:\Takeout"
 ```
 
 ## How It Works

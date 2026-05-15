@@ -1,0 +1,11 @@
+[project]
+name = "metadata-fixer"
+version = "0.1.0"
+description = "A Python utility for embedding photoTakenTime metadata from Google Takeout JSON sidecar files directly into the EXIF and metadata headers of your photos and videos."
+readme = "README.md"
+requires-python = ">=3.7"
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
