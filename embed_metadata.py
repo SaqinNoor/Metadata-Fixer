@@ -165,6 +165,7 @@ def build_cmd(photo: Path, timestamp: str, dry_run: bool):
     """Build the exiftool command list to embed a timestamp into a file."""
     date_str = ts_to_exif(timestamp)
     is_video = photo.suffix.lower() in VIDEO_EXTENSIONS
+    is_gif   = photo.suffix.lower() == ".gif"
 
     if is_video:
         tags = [
@@ -174,6 +175,13 @@ def build_cmd(photo: Path, timestamp: str, dry_run: bool):
             f"-TrackModifyDate={date_str}",
             f"-MediaCreateDate={date_str}",
             f"-MediaModifyDate={date_str}",
+        ]
+    elif is_gif:
+        tags = [
+            f"-XMP:DateTimeOriginal={date_str}",
+            f"-XMP:CreateDate={date_str}",
+            f"-XMP:ModifyDate={date_str}",
+            f"-FileModifyDate={date_str}",
         ]
     else:
         tags = [
