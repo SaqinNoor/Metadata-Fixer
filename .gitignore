@@ -11,3 +11,4 @@ venv/
 ENV/
 .uv
 uv.lock
+.DS_Store
